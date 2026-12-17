@@ -6,6 +6,8 @@ def buscar_lineal(pistas, campo, valor):
 
     campo: "titulo", "interprete" o "estilo".
     """
+    raise NotImplementedError
+    
     coincidencias = []
     for pista in pistas:
         if getattr(pista, campo) == valor:
@@ -18,6 +20,7 @@ def buscar_por_estreno(pistas, estreno):
 
     Devuelve una Pista o None.
     """
+    raise NotImplementedError
     izq = 0
     der = len(pistas) - 1
     while izq <= der:
