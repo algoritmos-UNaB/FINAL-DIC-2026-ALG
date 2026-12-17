@@ -6,7 +6,11 @@ def buscar_lineal(pistas, campo, valor):
 
     campo: "titulo", "interprete" o "estilo".
     """
-    raise NotImplementedError
+    coincidencias = []
+    for pista in pistas:
+        if getattr(pista, campo) == valor:
+            coincidencias.append(pista)
+    return coincidencias
 
 
 def buscar_por_estreno(pistas, estreno):
@@ -14,8 +18,19 @@ def buscar_por_estreno(pistas, estreno):
 
     Devuelve una Pista o None.
     """
-    raise NotImplementedError
+    izq = 0
+    der = len(pistas) - 1
+    while izq <= der:
+        medio = (izq + der) // 2
+        if pistas[medio].estreno == estreno:
+            return pistas[medio]
+        elif pistas[medio].estreno < estreno:
+            izq = medio + 1
+        else:
+            der = medio - 1
+    return None
 
 
 # TEORIA:
-# (responder aca)
+# No, porque la busqueda binaria asume que los elementos estan ordenados numericamente segun la clave buscada (`estreno`), 
+# por lo que descartar mitades en una lista ordenada por `titulo` generaria resultados incorrectos.
