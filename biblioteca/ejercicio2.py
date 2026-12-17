@@ -11,10 +11,12 @@ class Fonoteca:
     """Catalogo de pistas. En este ejercicio puede usar un list."""
 
     def __init__(self):
+        raise NotImplementedError
         self._pistas = []
 
     def incorporar(self, pista):
         """Si el codigo ya estaba, reemplaza ese objeto."""
+        raise NotImplementedError
         for i, p in enumerate(self._pistas):
             if p == pista:
                 self._pistas[i] = pista
@@ -23,6 +25,7 @@ class Fonoteca:
 
     def traer(self, codigo):
         """Devuelve la Pista. Si no esta, lanza PistaNoEncontrada."""
+        raise NotImplementedError
         for p in self._pistas:
             if p.codigo == codigo:
                 return p
@@ -30,10 +33,12 @@ class Fonoteca:
 
     def recorrido(self):
         """Devuelve las pistas en el orden de carga."""
+        raise NotImplementedError
         return list(self._pistas)
 
     def cuantas(self):
         """Devuelve cuantas pistas hay."""
+        raise NotImplementedError
         return len(self._pistas)
 
 
