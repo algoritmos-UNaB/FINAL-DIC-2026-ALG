@@ -1,6 +1,7 @@
 """Ejercicio 1. Entidad del catalogo: Pista."""
 
 
+
 class Pista:
     """Pista de la fonoteca.
 
