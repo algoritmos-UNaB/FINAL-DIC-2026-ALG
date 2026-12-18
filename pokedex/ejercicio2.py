@@ -27,6 +27,41 @@ class Dex:
         """Devuelve cuantas especies hay."""
         raise NotImplementedError
 
+# RESPUESTA:
+
+class especie_ausente(Exception):
+    pass
+
+class pokedex:
+    def __init__(self):
+        self._especies = []
+
+
+    def anotar(self, especie):
+        for i, existente in enumerate(self._especies):
+        if existente.numero == especie.numero:
+            self._especie[i] 
+                return self._especies.append(especie)
+
+
+    def ficha(self, numero):
+        for especie in self._especies:
+            if especie.numero == numero:
+                return especie
+            raise especie_ausente(numero)
+
+    def  todas(self):
+        return list(self._especies)
+
+
+    def tamano(self):
+        return len(self._especies)
+
+
+
+    
 
 # TEORIA:
-# (responder aca)
+# El beneficio principal de usar excepciones en lugar de recurrir a None es que demanda la atencion,
+# y el involucramiento del programador. Esta corta el programa de no ser arreglada, mienstras que el
+# None puede pasar desapercibido y continuar causando problemas a futuro.

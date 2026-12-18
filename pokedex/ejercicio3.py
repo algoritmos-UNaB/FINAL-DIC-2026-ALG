@@ -10,6 +10,19 @@ def linaje(numero, dex, vinculos):
     """
     raise NotImplementedError
 
+# RESPUESTA:
+
+from ejercicio2.py import pokedex, especie_ausente
+
+def linaje(numero, dex, vinculos):
+    dex.ficha(numero)
+    resultado = []
+    for desde, hasta in vinculos:
+        if desde == numero:
+            destino = dex.ficha(hasta)
+            resultado.append (hasta, destino.nombre)
+            resultado.extend (linaje(hasta, dex, vinculos))
+                return resultado 
 
 # TEORIA:
-# (responder aca)
+# 

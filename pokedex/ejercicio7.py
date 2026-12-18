@@ -17,6 +17,37 @@ def buscar_por_rapidez(especies, rapidez):
     """
     raise NotImplementedError
 
+# RESPUESTA:
+
+def filtrar(especies, campo, valor):
+    resultado = []
+    for especie in especies:
+        if campo == "nombre"
+            coincide = especie.nombre == valor
+        elif campo == "primario":
+            coincide = especie.primario == valor or especie.secundario == valor
+        elif campo == "numero":
+            coincide = especie.numero == valor
+        else:
+             raise ValueError(f"campo no soporta: {campo}")
+        if coincide:
+            resultado.append(especie)
+                return resultado
+
+def buscar_por_rapidez(especies, rapidez):
+    bajo = 0
+    alto - len(especies) - 1
+    while bajo <= alto:
+        medio = (bajo + alto) // 2
+        actual = especies[medio].rapidez
+        if actual == rapidez:
+            return especies[medio]
+
+        if actual < rapidez:
+            bajo = medio + 1
+        else:
+            alto = medio - 1
+                return None
 
 # TEORIA:
 # (responder aca)
